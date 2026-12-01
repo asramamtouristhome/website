@@ -1,0 +1,46 @@
+:root {
+  /* Brand Palette */
+  --color-forest: #14532d;
+  --color-forest-dark: #0e3d21;
+  --color-forest-soft: rgba(20, 83, 45, 0.08);
+  --color-leaf: #65a30d;
+  --color-leaf-dark: #4d7c0f;
+  --color-leaf-soft: rgba(101, 163, 13, 0.12);
+  --color-white: #ffffff;
+  --color-warm-bg: #fafaf5;
+  --color-warm-card: #f3f3ea;
+  --color-border: #e4e5dc;
+
+  /* Typography & Ink */
+  --color-ink: #1b241e;
+  --color-ink-muted: #4b574f;
+  --color-ink-light: #6b766f;
+  --color-whatsapp: #16a34a;
+  --color-whatsapp-hover: #15803d;
+  --color-error: #dc2626;
+  --color-warning-bg: #fefce8;
+  --color-warning-border: #fde047;
+  --color-warning-text: #854d0e;
+
+  --font-heading: 'Playfair Display', Georgia, serif;
+  --font-body: 'Poppins', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+
+  /* Spacing & Layout */
+  --container-max: 1200px;
+  --nav-height: 76px;
+  --radius-sm: 10px;
+  --radius-md: 16px;
+  --radius-lg: 24px;
+  --radius-pill: 9999px;
+
+  /* Elevation */
+  --shadow-xs: 0 2px 8px rgba(20, 83, 45, 0.05);
+  --shadow-sm: 0 6px 20px rgba(20, 83, 45, 0.07);
+  --shadow-md: 0 14px 36px rgba(20, 83, 45, 0.11);
+  --shadow-lg: 0 24px 54px rgba(14, 61, 33, 0.18);
+
+  /* Motion */
+  --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+  --transition-fast: 180ms var(--ease-out);
+  --transition-base: 300ms var(--ease-out);
+}
