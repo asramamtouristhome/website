@@ -22,14 +22,13 @@ git remote add origin https://github.com/<your-username>/<your-repo>.git
 git push -u origin main
 ```
 
-## 3. Deploy on Cloudflare Pages
+## 3. Deploy on Cloudflare (Workers Builds or Pages)
 
-1. Log in to **Cloudflare Dashboard** → **Workers & Pages** → **Create** → **Pages** → **Connect to Git**.
-2. Select your GitHub repository.
+1. Log in to **Cloudflare Dashboard** → **Workers & Pages** → **Create** → **Import a Git repository** (or **Pages** → **Connect to Git**).
+2. Select your GitHub repository (`asramamtouristhome/website`).
 3. Configure build settings:
-   - **Framework preset**: `Vite` (or `None`)
    - **Build command**: `npm run build`
-   - **Build output directory**: `dist`
+   - **Build output directory**: `dist` (or deploy command `npx wrangler deploy`, which uses [`wrangler.jsonc`](./wrangler.jsonc) with `not_found_handling: "single-page-application"`).
 4. Click **Save and Deploy**. Every future push to `main` will automatically rebuild and deploy.
 
 ## 4. Connect GoDaddy Domain (`asramamtouristhome.in`)
