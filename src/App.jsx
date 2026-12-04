@@ -1,20 +1,19 @@
 import { useState } from 'react';
 import Navbar from './components/Navbar';
-import Hero from './components/Hero';
-import AboutSection from './components/AboutSection';
-import AccommodationSection from './components/AccommodationSection';
+import SeoHead from './components/SeoHead';
+import HomePage from './pages/HomePage';
+import FacilitiesPage from './pages/FacilitiesPage';
+import GalleryPage from './pages/GalleryPage';
+import AttractionsPage from './pages/AttractionsPage';
+import ContactPage from './pages/ContactPage';
 import AccommodationModal from './components/AccommodationModal';
-import FacilitiesSection from './components/FacilitiesSection';
-import WhyChooseSection from './components/WhyChooseSection';
-import GallerySection from './components/GallerySection';
-import AttractionsSection from './components/AttractionsSection';
-import EnquiryCtaBanner from './components/EnquiryCtaBanner';
-import ContactSection from './components/ContactSection';
 import BookingModal from './components/BookingModal';
 import Footer from './components/Footer';
 import MobileStickyBar from './components/MobileStickyBar';
+import { useRouter } from './utils/router';
 
 export default function App() {
+  const { pathname, navigate } = useRouter();
   const [bookingOpen, setBookingOpen] = useState(false);
   const [selectedCategory, setSelectedCategory] = useState('');
   const [detailCategory, setDetailCategory] = useState(null);
@@ -24,24 +23,34 @@ export default function App() {
     setBookingOpen(true);
   };
 
+  const renderPage = () => {
+    switch (pathname) {
+      case '/facilities':
+        return <FacilitiesPage onBookNow={handleOpenBooking} onNavigate={navigate} />;
+      case '/gallery':
+        return <GalleryPage onBookNow={handleOpenBooking} onNavigate={navigate} />;
+      case '/attractions':
+        return <AttractionsPage onBookNow={handleOpenBooking} onNavigate={navigate} />;
+      case '/contact':
+        return <ContactPage onBookNow={handleOpenBooking} onNavigate={navigate} />;
+      case '/':
+      default:
+        return (
+          <HomePage
+            onBookNow={handleOpenBooking}
+            onViewDetails={(cat) => setDetailCategory(cat)}
+            onNavigate={navigate}
+          />
+        );
+    }
+  };
+
   return (
     <>
-      <Navbar onBookNow={handleOpenBooking} />
-      <main>
-        <Hero onBookNow={handleOpenBooking} />
-        <AboutSection onBookNow={handleOpenBooking} />
-        <AccommodationSection
-          onBookNow={handleOpenBooking}
-          onViewDetails={(cat) => setDetailCategory(cat)}
-        />
-        <FacilitiesSection />
-        <WhyChooseSection />
-        <GallerySection />
-        <AttractionsSection />
-        <EnquiryCtaBanner onBookNow={handleOpenBooking} />
-        <ContactSection onBookNow={handleOpenBooking} />
-      </main>
-      <Footer onBookNow={handleOpenBooking} />
+      <SeoHead pathname={pathname} />
+      <Navbar pathname={pathname} onNavigate={navigate} onBookNow={handleOpenBooking} />
+      <main>{renderPage()}</main>
+      <Footer onNavigate={navigate} onBookNow={handleOpenBooking} />
       <MobileStickyBar onBookNow={handleOpenBooking} />
 
       <AccommodationModal

@@ -47,13 +47,13 @@ export const SITE_INFO = {
 };
 
 export const NAV_LINKS = [
-  { label: 'Home', href: '#home' },
-  { label: 'About', href: '#about' },
-  { label: 'Accommodation', href: '#accommodation' },
-  { label: 'Facilities', href: '#facilities' },
-  { label: 'Gallery', href: '#gallery' },
-  { label: 'Attractions', href: '#attractions' },
-  { label: 'Contact', href: '#contact' },
+  { label: 'Home', href: '/' },
+  { label: 'About', href: '/#about' },
+  { label: 'Accommodation', href: '/#accommodation' },
+  { label: 'Facilities', href: '/facilities' },
+  { label: 'Gallery', href: '/gallery' },
+  { label: 'Attractions', href: '/attractions' },
+  { label: 'Contact', href: '/contact' },
 ];
 
 export const ABOUT_HIGHLIGHTS = [

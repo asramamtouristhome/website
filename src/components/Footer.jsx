@@ -4,7 +4,7 @@ import { ACCOMMODATION_CATEGORIES, NAV_LINKS, SITE_INFO } from '../config/siteCo
 const QUICK_LINKS = NAV_LINKS.filter((item) => item.label !== 'Attractions');
 const CURRENT_YEAR = new Date().getFullYear();
 
-export default function Footer({ onBookNow }) {
+export default function Footer({ onNavigate, onBookNow }) {
   return (
     <footer className="footer">
       <div className="container">
@@ -15,6 +15,7 @@ export default function Footer({ onBookNow }) {
                 src={SITE_INFO.logo}
                 alt="Asramam Tourist Home logo"
                 className="footer__logo"
+                loading="lazy"
               />
               <span className="footer__title">{SITE_INFO.businessName}</span>
             </div>
@@ -29,7 +30,15 @@ export default function Footer({ onBookNow }) {
             <ul className="footer__list">
               {QUICK_LINKS.map((link) => (
                 <li key={link.href}>
-                  <a href={link.href}>{link.label}</a>
+                  <a
+                    href={link.href}
+                    onClick={(e) => {
+                      e.preventDefault();
+                      onNavigate(link.href);
+                    }}
+                  >
+                    {link.label}
+                  </a>
                 </li>
               ))}
             </ul>

@@ -1,20 +1,27 @@
 <!doctype html>
-<html lang="en">
+<html lang="en-IN">
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Asramam Tourist Home | Budget Stay &amp; Private Pool Villa in Vazhavara, Idukki</title>
+    <title>Asramam Tourist Home | Budget Stay, Dormitory &amp; Private Pool Villa in Vazhavara, Idukki</title>
     <meta
       name="description"
-      content="Asramam Tourist Home offers affordable rooms, private pool villa, and budget dormitories in Vazhavara, near Calvary Mount, Idukki, Kerala. Book directly on WhatsApp."
+      content="Book affordable rooms, private pool villa, and dormitories at Asramam Tourist Home in Vazhavara, near Calvary Mount, Idukki, Kerala. Tariffs from ₹400/person. Enquire via WhatsApp."
     />
     <meta
       name="keywords"
-      content="Budget Stay in Idukki, Affordable Rooms in Idukki, Dormitory in Idukki, Budget Accommodation in Idukki, Tourist Home in Idukki, Stay Near Calvary Mount, Private Pool Villa in Idukki, Asramam Tourist Home, Vazhavara Stay"
+      content="Budget Stay in Idukki, Affordable Rooms in Idukki, Dormitory in Idukki, Budget Accommodation in Idukki, Tourist Home in Idukki, Stay Near Calvary Mount, Private Pool Villa in Idukki, Asramam Tourist Home Vazhavara"
     />
-    <meta name="robots" content="index, follow" />
+    <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1" />
     <meta name="theme-color" content="#14532D" />
     <link rel="canonical" href="https://asramamtouristhome.in/" />
+    <link rel="alternate" type="text/plain" title="LLM Context" href="https://asramamtouristhome.in/llms.txt" />
+
+    <!-- Local Geographic Meta Tags (GEO) -->
+    <meta name="geo.region" content="IN-KL" />
+    <meta name="geo.placename" content="Vazhavara, Idukki, Kerala" />
+    <meta name="geo.position" content="9.7964;77.0643" />
+    <meta name="ICBM" content="9.7964, 77.0643" />
 
     <!-- Favicon & App Icons -->
     <link rel="icon" type="image/png" href="/logo.png" />
@@ -55,38 +62,68 @@
       rel="stylesheet"
     />
 
-    <!-- Structured Data: LodgingBusiness -->
-    <script type="application/ld+json">
+    <!-- Structured Data: LodgingBusiness + Offers + FAQPage -->
+    <script type="application/ld+json" id="page-jsonld">
       {
         "@context": "https://schema.org",
-        "@type": "LodgingBusiness",
-        "name": "Asramam Tourist Home",
-        "description": "Budget-friendly accommodation in Vazhavara, near Calvary Mount, Idukki, Kerala offering premium rooms, a private pool villa, single-bedded and double-decker dormitories, swimming pool, Ayurvedic spa, open restaurant, and campfire facilities.",
-        "url": "https://asramamtouristhome.in/",
-        "logo": "https://asramamtouristhome.in/logo.png",
-        "image": "https://asramamtouristhome.in/og-cover.jpg",
-        "telephone": "+91-6282405244",
-        "email": "asramamtouristhome@gmail.com",
-        "priceRange": "₹400 - ₹3,000",
-        "address": {
-          "@type": "PostalAddress",
-          "streetAddress": "Vazhavara, Near Calvary Mount",
-          "addressLocality": "Idukki",
-          "addressRegion": "Kerala",
-          "postalCode": "685515",
-          "addressCountry": "IN"
-        },
-        "geo": {
-          "@type": "GeoCoordinates",
-          "latitude": 9.7964,
-          "longitude": 77.0643
-        },
-        "amenityFeature": [
-          { "@type": "LocationFeatureSpecification", "name": "Swimming Pool", "value": true },
-          { "@type": "LocationFeatureSpecification", "name": "Ayurvedic Spa", "value": true },
-          { "@type": "LocationFeatureSpecification", "name": "Open Restaurant", "value": true },
-          { "@type": "LocationFeatureSpecification", "name": "Campfire", "value": true },
-          { "@type": "LocationFeatureSpecification", "name": "Fresh-up Facilities", "value": true }
+        "@graph": [
+          {
+            "@type": "LodgingBusiness",
+            "@id": "https://asramamtouristhome.in/#lodging",
+            "name": "ASRAMAM TOURIST HOME",
+            "description": "Budget-friendly accommodation in Vazhavara, near Calvary Mount, Idukki, Kerala offering premium rooms, a private pool villa, single-bedded and double-decker dormitories, swimming pool, Ayurvedic spa, open restaurant, and campfire facilities.",
+            "url": "https://asramamtouristhome.in/",
+            "logo": "https://asramamtouristhome.in/logo.png",
+            "image": "https://asramamtouristhome.in/og-cover.jpg",
+            "telephone": "+91-6282405244",
+            "email": "asramamtouristhome@gmail.com",
+            "priceRange": "₹400 - ₹3,000",
+            "address": {
+              "@type": "PostalAddress",
+              "streetAddress": "Vazhavara, Near Calvary Mount",
+              "addressLocality": "Idukki",
+              "addressRegion": "Kerala",
+              "postalCode": "685515",
+              "addressCountry": "IN"
+            },
+            "geo": {
+              "@type": "GeoCoordinates",
+              "latitude": 9.7964,
+              "longitude": 77.0643
+            },
+            "areaServed": ["Vazhavara", "Calvary Mount", "Idukki", "Kattappana", "Kerala"],
+            "hasMap": "https://www.google.com/maps/search/?api=1&query=9.7964,77.0643",
+            "makesOffer": [
+              {
+                "@type": "Offer",
+                "name": "Category 1: Premium Rooms",
+                "price": "1500",
+                "priceCurrency": "INR",
+                "description": "₹1,500 per room; ₹500 per head for group stays of 10 people and above."
+              },
+              {
+                "@type": "Offer",
+                "name": "Category 2: Private Pool Villa",
+                "price": "3000",
+                "priceCurrency": "INR",
+                "description": "₹3,000 per room."
+              },
+              {
+                "@type": "Offer",
+                "name": "Category 3: Single Bedded Dormitory",
+                "price": "450",
+                "priceCurrency": "INR",
+                "description": "₹450 per person."
+              },
+              {
+                "@type": "Offer",
+                "name": "Category 4: Double Decker Dormitory",
+                "price": "400",
+                "priceCurrency": "INR",
+                "description": "₹400 per person."
+              }
+            ]
+          }
         ]
       }
     </script>

@@ -8,6 +8,7 @@ export default function Hero({ onBookNow }) {
         src={SITE_INFO.heroImage}
         alt="Swimming pool and traditional tiled veranda at sunset in Asramam Tourist Home, Vazhavara, Idukki"
         className="hero__bg"
+        fetchPriority="high"
       />
       <div className="hero__overlay" aria-hidden="true" />
 

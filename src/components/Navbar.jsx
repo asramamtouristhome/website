@@ -2,7 +2,7 @@ import { useEffect, useState } from 'react';
 import { Menu, MessageCircle, Phone, X } from 'lucide-react';
 import { NAV_LINKS, SITE_INFO } from '../config/siteConfig';
 
-export default function Navbar({ onBookNow }) {
+export default function Navbar({ pathname, onNavigate, onBookNow }) {
   const [scrolled, setScrolled] = useState(false);
   const [menuOpen, setMenuOpen] = useState(false);
 
@@ -12,14 +12,27 @@ export default function Navbar({ onBookNow }) {
     return () => window.removeEventListener('scroll', onScroll);
   }, []);
 
-  const handleLinkClick = () => {
+  const handleNavClick = (e, href) => {
+    e.preventDefault();
     setMenuOpen(false);
+    onNavigate(href);
+  };
+
+  const isActiveLink = (href) => {
+    if (href === '/') return pathname === '/';
+    if (href.startsWith('/#')) return false;
+    return pathname === href;
   };
 
   return (
     <header className={`navbar${scrolled ? ' navbar--scrolled' : ''}`}>
       <div className="container navbar__inner">
-        <a href="#home" className="navbar__brand" aria-label="Asramam Tourist Home - Home">
+        <a
+          href="/"
+          className="navbar__brand"
+          aria-label="Asramam Tourist Home - Home"
+          onClick={(e) => handleNavClick(e, '/')}
+        >
           <img
             src={SITE_INFO.logo}
             alt="Asramam Tourist Home logo"
@@ -35,7 +48,12 @@ export default function Navbar({ onBookNow }) {
           <ul className="navbar__links">
             {NAV_LINKS.map((link) => (
               <li key={link.href}>
-                <a href={link.href} className="navbar__link">
+                <a
+                  href={link.href}
+                  className={`navbar__link${isActiveLink(link.href) ? ' is-active' : ''}`}
+                  aria-current={isActiveLink(link.href) ? 'page' : undefined}
+                  onClick={(e) => handleNavClick(e, link.href)}
+                >
                   {link.label}
                 </a>
               </li>
@@ -75,13 +93,18 @@ export default function Navbar({ onBookNow }) {
             <a
               key={link.href}
               href={link.href}
-              className="mobile-drawer__link"
-              onClick={handleLinkClick}
+              className={`mobile-drawer__link${isActiveLink(link.href) ? ' is-active' : ''}`}
+              aria-current={isActiveLink(link.href) ? 'page' : undefined}
+              onClick={(e) => handleNavClick(e, link.href)}
             >
               {link.label}
             </a>
           ))}
-          <a href={SITE_INFO.phoneHref} className="btn btn--outline" onClick={handleLinkClick}>
+          <a
+            href={SITE_INFO.phoneHref}
+            className="btn btn--outline"
+            onClick={() => setMenuOpen(false)}
+          >
             <Phone size={16} aria-hidden="true" />
             <span>Call {SITE_INFO.phoneDisplay}</span>
           </a>
