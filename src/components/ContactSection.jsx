@@ -1,6 +1,7 @@
 import { ExternalLink, Mail, MapPin, MessageCircle, Phone } from 'lucide-react';
 import { SITE_INFO } from '../config/siteConfig';
 import { buildWhatsAppUrl } from '../utils/whatsapp';
+import { FacebookIcon, InstagramIcon } from './SocialIcons';
 
 export default function ContactSection({ onBookNow }) {
   return (
@@ -80,6 +81,30 @@ export default function ContactSection({ onBookNow }) {
                     Google Maps Plus Code: {SITE_INFO.plusCode}
                   </small>
                 </div>
+              </div>
+            </div>
+
+            <div className="contact__socials" aria-label="Follow Asramam Tourist Home">
+              <span className="contact__label">Follow Us</span>
+              <div className="contact__social-row">
+                <a
+                  href={SITE_INFO.instagramUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="social-pill"
+                >
+                  <InstagramIcon size={16} />
+                  <span>Instagram</span>
+                </a>
+                <a
+                  href={SITE_INFO.facebookUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="social-pill"
+                >
+                  <FacebookIcon size={16} />
+                  <span>Facebook</span>
+                </a>
               </div>
             </div>
 

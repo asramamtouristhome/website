@@ -121,6 +121,7 @@ export function buildRouteStructuredData(pathname) {
     },
     areaServed: ['Vazhavara', 'Calvary Mount', 'Idukki', 'Kattappana', 'Kerala'],
     hasMap: SITE_INFO.mapsQueryUrl,
+    sameAs: [SITE_INFO.instagramUrl, SITE_INFO.facebookUrl],
     amenityFeature: [
       { '@type': 'LocationFeatureSpecification', name: 'Swimming Pool', value: true },
       { '@type': 'LocationFeatureSpecification', name: 'Ayurvedic Spa', value: true },

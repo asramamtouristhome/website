@@ -1,5 +1,6 @@
 import { MessageCircle } from 'lucide-react';
 import { ACCOMMODATION_CATEGORIES, NAV_LINKS, SITE_INFO } from '../config/siteConfig';
+import { FacebookIcon, InstagramIcon } from './SocialIcons';
 
 const QUICK_LINKS = NAV_LINKS.filter((item) => item.label !== 'Attractions');
 const CURRENT_YEAR = new Date().getFullYear();
@@ -23,6 +24,28 @@ export default function Footer({ onNavigate, onBookNow }) {
             <p style={{ fontSize: '0.88rem', opacity: 0.85, maxWidth: 320 }}>
               {SITE_INFO.addressShort}
             </p>
+            <div className="footer__socials" aria-label="Social media profiles">
+              <a
+                href={SITE_INFO.instagramUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="footer__social-link"
+                aria-label="Asramam Tourist Home on Instagram"
+              >
+                <InstagramIcon size={18} />
+                <span>Instagram</span>
+              </a>
+              <a
+                href={SITE_INFO.facebookUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="footer__social-link"
+                aria-label="Asramam Tourist Home on Facebook"
+              >
+                <FacebookIcon size={18} />
+                <span>Facebook</span>
+              </a>
+            </div>
           </div>
 
           <div>

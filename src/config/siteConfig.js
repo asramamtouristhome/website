@@ -35,6 +35,8 @@ export const SITE_INFO = {
   addressShort: 'Vazhavara, Near Calvary Mount, Idukki, Kerala.',
   addressFull: 'Vazhavara, Near Calvary Mount, Idukki, Kerala, India - 685515',
   plusCode: 'Q3X5+368, Vazhavara, Kerala',
+  instagramUrl: 'https://www.instagram.com/asramam_tourist_home?evlk=cmJmc25zdmgxazJ5',
+  facebookUrl: 'https://www.facebook.com/p/Asramam-Tourist-Home-61595638356217/',
   mapsQueryUrl:
     'https://www.google.com/maps/search/?api=1&query=9.7964,77.0643',
   mapsEmbedUrl:
