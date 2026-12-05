@@ -12,7 +12,7 @@ export function getTodayIsoDate() {
 }
 
 /**
- * Validates the booking enquiry form fields.
+ * Validates the overnight stay booking enquiry form fields.
  * Returns an object keyed by field name containing error strings.
  */
 export function validateBookingForm(form) {
@@ -53,7 +53,39 @@ export function validateBookingForm(form) {
 }
 
 /**
- * Formats the exact WhatsApp booking enquiry message requested by the property.
+ * Validates the Fresh-Up & Breakfast Package group enquiry form.
+ */
+export function validateGroupServiceForm(form) {
+  const errors = {};
+  const today = getTodayIsoDate();
+
+  if (!form.name || form.name.trim().length < 2) {
+    errors.name = 'Please enter your name or group contact name.';
+  }
+
+  const digits = (form.phone || '').replace(/\D/g, '');
+  if (digits.length < 10 || digits.length > 15) {
+    errors.phone = 'Please enter a valid 10-digit contact or WhatsApp number.';
+  }
+
+  if (!form.visitDate) {
+    errors.visitDate = 'Please select your visit date.';
+  } else if (form.visitDate < today) {
+    errors.visitDate = 'Visit date cannot be in the past.';
+  }
+
+  const guestCount = Number(form.guests);
+  if (!form.guests || Number.isNaN(guestCount) || guestCount < 1) {
+    errors.guests = 'Please enter the number of guests.';
+  } else if (guestCount > 300) {
+    errors.guests = 'Maximum simultaneous capacity for this package is 300 guests.';
+  }
+
+  return errors;
+}
+
+/**
+ * Formats the exact WhatsApp booking enquiry message for overnight accommodation.
  */
 export function buildBookingMessage(form) {
   const notes = form.notes && form.notes.trim() ? form.notes.trim() : 'None';
@@ -68,6 +100,24 @@ export function buildBookingMessage(form) {
     `Guests: ${form.guests}`,
     `Additional Requirements: ${notes}`,
     'Please share availability and confirm the booking details.',
+    'Thank you!',
+  ].join('\n');
+}
+
+/**
+ * Formats the WhatsApp enquiry message for the Fresh-Up & Breakfast Package (₹220/person).
+ */
+export function buildGroupServiceMessage(form) {
+  const notes = form.notes && form.notes.trim() ? form.notes.trim() : 'None';
+  return [
+    'Hello Asramam Tourist Home!',
+    'I would like to enquire about the Fresh-Up & Breakfast Package (₹220 per person).',
+    `Customer Name: ${form.name.trim()}`,
+    `Contact Number: ${form.phone.trim()}`,
+    `Visit Date: ${form.visitDate}`,
+    `Number of Guests: ${form.guests}`,
+    `Additional Requirements: ${notes}`,
+    'Please share availability and confirm the group booking details.',
     'Thank you!',
   ].join('\n');
 }

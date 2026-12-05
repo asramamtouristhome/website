@@ -1,9 +1,10 @@
-import { Coffee, Droplets, Flame, Sparkles, Utensils, Waves } from 'lucide-react';
+import { Coffee, Droplets, Flame, Sparkles, Sun, Utensils, Waves } from 'lucide-react';
 import { FACILITIES } from '../config/siteConfig';
 
 const ICON_MAP = {
   Waves,
   Sparkles,
+  Sun,
   Utensils,
   Flame,
   Droplets,

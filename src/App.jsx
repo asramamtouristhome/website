@@ -8,6 +8,7 @@ import AttractionsPage from './pages/AttractionsPage';
 import ContactPage from './pages/ContactPage';
 import AccommodationModal from './components/AccommodationModal';
 import BookingModal from './components/BookingModal';
+import GroupServiceModal from './components/GroupServiceModal';
 import Footer from './components/Footer';
 import MobileStickyBar from './components/MobileStickyBar';
 import { useRouter } from './utils/router';
@@ -15,6 +16,7 @@ import { useRouter } from './utils/router';
 export default function App() {
   const { pathname, navigate } = useRouter();
   const [bookingOpen, setBookingOpen] = useState(false);
+  const [groupModalOpen, setGroupModalOpen] = useState(false);
   const [selectedCategory, setSelectedCategory] = useState('');
   const [detailCategory, setDetailCategory] = useState(null);
 
@@ -40,6 +42,7 @@ export default function App() {
             onBookNow={handleOpenBooking}
             onViewDetails={(cat) => setDetailCategory(cat)}
             onNavigate={navigate}
+            onEnquireGroup={() => setGroupModalOpen(true)}
           />
         );
     }
@@ -66,6 +69,8 @@ export default function App() {
           onClose={() => setBookingOpen(false)}
         />
       )}
+
+      {groupModalOpen && <GroupServiceModal onClose={() => setGroupModalOpen(false)} />}
     </>
   );
 }

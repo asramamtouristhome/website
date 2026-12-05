@@ -27,7 +27,10 @@ export default function AccommodationSection({ onBookNow, onViewDetails }) {
               </div>
 
               <div className="room-card__body">
-                <h3 className="room-card__title">{category.name}</h3>
+                <div className="room-card__header-row">
+                  <h3 className="room-card__title">{category.name}</h3>
+                  <span className="room-card__inventory">{category.inventoryBadge}</span>
+                </div>
 
                 <div className="room-card__pricing">
                   <div className="room-card__price-main">

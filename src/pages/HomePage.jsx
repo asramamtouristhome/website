@@ -1,7 +1,9 @@
 import { ArrowRight } from 'lucide-react';
 import Hero from '../components/Hero';
+import FreshUpBreakfastSection from '../components/FreshUpBreakfastSection';
 import AboutSection from '../components/AboutSection';
 import AccommodationSection from '../components/AccommodationSection';
+import RoomInventorySection from '../components/RoomInventorySection';
 import WhyChooseSection from '../components/WhyChooseSection';
 import FaqSection from '../components/FaqSection';
 import EnquiryCtaBanner from '../components/EnquiryCtaBanner';
@@ -53,12 +55,14 @@ const EXPLORE_CARDS = [
   },
 ];
 
-export default function HomePage({ onBookNow, onViewDetails, onNavigate }) {
+export default function HomePage({ onBookNow, onViewDetails, onNavigate, onEnquireGroup }) {
   return (
     <>
       <Hero onBookNow={onBookNow} />
+      <FreshUpBreakfastSection onEnquireGroup={onEnquireGroup} />
       <AboutSection onBookNow={onBookNow} />
       <AccommodationSection onBookNow={onBookNow} onViewDetails={onViewDetails} />
+      <RoomInventorySection />
       <WhyChooseSection />
 
       <section className="section section--warm" aria-labelledby="explore-pages-heading">

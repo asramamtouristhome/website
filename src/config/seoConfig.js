@@ -4,12 +4,17 @@ export const FAQ_ITEMS = [
   {
     question: 'What are the room and dormitory rates at Asramam Tourist Home in Idukki?',
     answer:
-      'We offer four transparent stay categories: Premium Rooms at ₹1,500 per room (or ₹500 per head for group stays of 10 people and above), Private Pool Villa at ₹3,000 per room, Single Bedded Dormitory at ₹450 per person, and Double Decker Dormitory at ₹400 per person. Final availability and rates are confirmed directly via WhatsApp.',
+      'We offer four transparent stay categories across 29 rooms (180 total guest capacity): Premium Rooms (14 rooms / 42 guests) at ₹1,500 per room or ₹500 per head for groups of 10+, Pool Villa Rooms (2 rooms / 4 guests) at ₹3,000 per room, Single Bedded Dormitory (8 rooms / 50 beds) at ₹450 per person, and Double Decker Dormitory (5 rooms / 84 beds) at ₹400 per person. Final availability and rates are confirmed directly via WhatsApp.',
   },
   {
-    question: 'How do I book a room or dormitory at Asramam Tourist Home?',
+    question: 'Do you offer a Fresh-Up & Breakfast Package for day tour groups?',
     answer:
-      'All bookings and availability checks are handled directly through WhatsApp (+91 6282405244). Use any Book Now button on this website to fill in your check-in and check-out dates, accommodation category, and guest count, then press Send in WhatsApp.',
+      'Yes! We offer a dedicated Fresh-Up & Breakfast Package at ₹220 per person for tourist groups, school and college trips, family tour groups, travel agencies, bus tour operators, and excursion groups, with a maximum simultaneous capacity of 300 guests. This is a separate service from overnight room stays.',
+  },
+  {
+    question: 'How do I book a room, dormitory, or group fresh-up package?',
+    answer:
+      'All enquiries and booking confirmations are handled directly through WhatsApp (+91 6282405244). Click Book Now for overnight stays or Enquire for Group Bookings for the ₹220/person Fresh-Up & Breakfast Package, fill in your details, and press Send in WhatsApp.',
   },
   {
     question: 'Where is Asramam Tourist Home located?',
@@ -19,17 +24,12 @@ export const FAQ_ITEMS = [
   {
     question: 'What facilities are available for guests?',
     answer:
-      'Guests have access to a Swimming Pool, Ayurvedic Spa, Open Restaurant, Campfire, Fresh-up Facilities, and Breakfast (please confirm breakfast availability and any additional charges directly with the property via WhatsApp).',
+      'Guests have access to a Swimming Pool, Ayurvedic Spa, Yoga Classes, Open Restaurant, Campfire, Fresh-up Facilities, and Breakfast (for overnight stays, please confirm breakfast availability and any additional charges directly with the property via WhatsApp).',
   },
   {
     question: 'Do staying guests get entry to Asramam Lake View Point?',
     answer:
       'Yes. Free entry to Asramam Lake View Point is available exclusively for staying guests at Asramam Tourist Home.',
-  },
-  {
-    question: 'Is Asramam Tourist Home suitable for student groups, families, and large tours?',
-    answer:
-      'Yes. With Premium Rooms (including ₹500 per head group pricing for 10+ guests), Single Bedded Dormitories, Double Decker Dormitories, and a Private Pool Villa, we welcome families, couples, students, and large travel groups.',
   },
 ];
 
@@ -125,38 +125,49 @@ export function buildRouteStructuredData(pathname) {
     amenityFeature: [
       { '@type': 'LocationFeatureSpecification', name: 'Swimming Pool', value: true },
       { '@type': 'LocationFeatureSpecification', name: 'Ayurvedic Spa', value: true },
+      { '@type': 'LocationFeatureSpecification', name: 'Yoga Classes', value: true },
       { '@type': 'LocationFeatureSpecification', name: 'Open Restaurant', value: true },
       { '@type': 'LocationFeatureSpecification', name: 'Campfire', value: true },
       { '@type': 'LocationFeatureSpecification', name: 'Fresh-up Facilities', value: true },
     ],
+    numberOfRooms: 29,
     makesOffer: [
       {
         '@type': 'Offer',
         name: 'Category 1: Premium Rooms',
         price: '1500',
         priceCurrency: 'INR',
-        description: '₹1,500 per room; ₹500 per head for group stays of 10 people and above.',
+        description:
+          '14 Premium Rooms (42 guest capacity). ₹1,500 per room; ₹500 per head for group stays of 10 people and above.',
       },
       {
         '@type': 'Offer',
         name: 'Category 2: Private Pool Villa',
         price: '3000',
         priceCurrency: 'INR',
-        description: '₹3,000 per room.',
+        description: '2 Pool Villa Rooms (4 guest capacity). ₹3,000 per room.',
       },
       {
         '@type': 'Offer',
         name: 'Category 3: Single Bedded Dormitory',
         price: '450',
         priceCurrency: 'INR',
-        description: '₹450 per person.',
+        description: '8 rooms, 50 beds total. ₹450 per person.',
       },
       {
         '@type': 'Offer',
         name: 'Category 4: Double Decker Dormitory',
         price: '400',
         priceCurrency: 'INR',
-        description: '₹400 per person.',
+        description: '5 rooms, 84 beds total. ₹400 per person.',
+      },
+      {
+        '@type': 'Offer',
+        name: 'Fresh-Up & Breakfast Package (Separate Group Service)',
+        price: '220',
+        priceCurrency: 'INR',
+        description:
+          '₹220 per person for day/group visits (maximum simultaneous capacity: 300 guests). Includes fresh-up facilities and breakfast service.',
       },
     ],
   };
